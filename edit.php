@@ -11,7 +11,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $capacity = $_POST['capacity'];
   $occupied = $_POST['occupied'];
   $rent = $_POST['rent'];
-
+  $gender = $_POST['gender'];
+  
    if ($room <= 0 || $capacity <= 0 || $occupied < 0 || $rent <= 0) {
   echo "Invalid input! All numeric values must be positive.<br>";
   echo '<a href="edit.php?id='.$id.'" class="back-link">← Back to Form</a>';
@@ -32,6 +33,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     capacity='$capacity', 
     occupied='$occupied',
     rent='$rent', 
+    gender='$gender',
     status='$status' 
     WHERE id=$id";
 
@@ -66,6 +68,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
       <label>Rent (Rs):</label>
       <input type="number" name="rent" step="0.01" value="<?php echo $row['rent']; ?>" required>
+
+      <label>Gender (M/F):</label>
+      <input type="text" name="gender" value="<?php echo $row['gender']; ?>" required>
 
       <button type="submit" name="update">Update Room</button>
     </form>

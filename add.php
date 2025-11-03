@@ -6,6 +6,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $capacity = $_POST['capacity'];
   $occupied = $_POST['occupied'];
   $rent = $_POST['rent'];
+  $gender = $_POST['gender'];
 
    if ($room <= 0 || $capacity <= 0 || $occupied < 0 || $rent <= 0) {
   echo "Invalid input! All numeric values must be positive.<br>";
@@ -23,8 +24,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   $status = ($occupied < $capacity) ? 'available' : 'full';
 
 
-  $sql = "INSERT INTO rooms (room_number, capacity, occupied, rent, status)
-            VALUES ('$room', '$capacity', '$occupied', '$rent', '$status')";
+  $sql = "INSERT INTO rooms (room_number, capacity, occupied, rent, status, gender)
+            VALUES ('$room', '$capacity', '$occupied', '$rent', '$status', '$gender')";
 
   if ($conn->query($sql) === TRUE) {
     echo "New room added successfully!";
@@ -56,6 +57,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
       <label>Rent (Rs):</label>
       <input type="number" name="rent" step="0.01" required>
+
+      <label>Gender (M/F):</label>
+      <input type="text" name="gender" required>
+
 
       <button type="submit" name="save">Save Room</button>
     </form>

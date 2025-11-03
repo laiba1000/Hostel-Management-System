@@ -43,6 +43,7 @@
     <th>Capacity</th>
     <th>Occupied</th>
     <th>Rent (Rs)</th>
+    <th>Gender (M/F)</th>
     <th>Status</th>  
     <th>Actions</th>
   </tr>
@@ -63,7 +64,9 @@
               <td>{$row['capacity']}</td>
               <td>{$row['occupied']}</td>
               <td>{$row['rent']}</td>
+              <td>{$row['gender']}</td>
               <td>{$row['status']}</td>
+
               <td>
                 <a href='edit.php?id={$row['id']}' class='edit-btn'>Edit</a> | 
                 <a href='delete.php?id={$row['id']}' onclick=\"return confirm('Are you sure?')\" class='delete-btn'>Delete</a>
